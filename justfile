@@ -3,8 +3,11 @@ set shell := ["zsh", "-cu"]
 playground_dir := "python-playground"
 
 # Run the playground main module
-main:
-    uv run --directory {{playground_dir}} python -m playground.main
+main *args:
+    uv run --directory {{playground_dir}} python -m playground.main {{args}}
+
+simulate:
+    uv run --directory {{playground_dir}} python -m playground.main --script simulate
 
 # Run unit tests in crates
 test-hmm:
