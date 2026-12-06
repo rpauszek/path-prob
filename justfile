@@ -1,7 +1,7 @@
 set shell := ["zsh", "-cu"]
 
 playground_dir := "python-playground"
-py_crate := "crates/prob-path-py/Cargo.toml"
+py_crate := "crates/path-prob-py/Cargo.toml"
 
 # Run the playground main module
 main *args:
@@ -30,3 +30,12 @@ check-rs:
     cargo fmt --check
     cargo clippy --workspace --all-targets
     cargo test --workspace
+
+# Run all scripts to check all functionality
+all:
+    just main
+    just main --script smoke
+    just simulate
+    just dev
+    just build-py
+    just test-rs

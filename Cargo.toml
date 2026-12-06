@@ -2,7 +2,7 @@
 resolver = "2"
 members = [
     "crates/hmm-core",
-    "crates/prob-path-py",
+    "crates/path-prob-py",
 ]
 
 [workspace.package]
