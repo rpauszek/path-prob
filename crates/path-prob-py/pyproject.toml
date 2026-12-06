@@ -3,9 +3,9 @@ requires = ["maturin>=1.0,<2.0"]
 build-backend = "maturin"
 
 [project]
-name = "prob-path"
+name = "path-prob"
 requires-python = ">=3.11"
 dynamic = ["version"]
 
 [tool.maturin]
-module-name = "prob_path._core"
+module-name = "path_prob"

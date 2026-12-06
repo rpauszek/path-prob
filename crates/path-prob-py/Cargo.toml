@@ -1,11 +1,11 @@
 [package]
-name = "prob-path-py"
+name = "path-prob-py"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [lib]
-name = "_core"
+name = "path_prob"
 crate-type = ["cdylib"]
 
 [dependencies]
