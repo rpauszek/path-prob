@@ -9,6 +9,11 @@ main *args:
 simulate:
     uv run --directory {{playground_dir}} python -m playground.main --script simulate
 
+# hmm-core dev scripts
+
+dev:
+    cargo run -p hmm-core --example load-trace -- scratch/K3_002.json
+
 # Run unit tests in crates
 test-hmm:
     cargo test -p hmm-core
