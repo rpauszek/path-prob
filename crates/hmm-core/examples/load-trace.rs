@@ -1,3 +1,4 @@
+use hmm_core::parsing::load_fixture;
 use std::env;
 use std::eprintln;
 use std::println;
@@ -13,4 +14,15 @@ fn main() {
     };
 
     println!("Received path: {path}");
+
+    match load_fixture(&path) {
+        Ok(fixture) => {
+            println!("Loaded '{path}");
+            println!("K: {}", fixture.model.K);
+        }
+        Err(err) => {
+            eprintln!("Error: {err}");
+            process::exit(1);
+        }
+    }
 }

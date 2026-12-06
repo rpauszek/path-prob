@@ -12,7 +12,10 @@ simulate:
 # hmm-core dev scripts
 
 dev:
-    cargo run -p hmm-core --example load-trace -- scratch/K3_002.json
+    @echo "justfile_dir: {{justfile_directory()}}"
+    @echo "invocation_dir: {{invocation_directory()}}"
+    @echo "cwd in recipe: $(pwd)"
+    cargo run -p hmm-core --example load-trace -- scratch/K3-002.json
 
 # Run unit tests in crates
 test-hmm:
