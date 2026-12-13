@@ -11,11 +11,12 @@ simulate:
     uv run --directory {{playground_dir}} python -m playground.main --script simulate
 
 # hmm-core dev scripts
+# cargo run -p hmm-core --example load-trace -- scratch/K3-002.json
 dev:
     @echo "justfile_dir: {{justfile_directory()}}"
     @echo "invocation_dir: {{invocation_directory()}}"
     @echo "cwd in recipe: $(pwd)"
-    cargo run -p hmm-core --example load-trace -- scratch/K3-002.json
+    cargo run -p hmm-core --example try-transition
 
 # pyo3 extension scripts
 build-py:
