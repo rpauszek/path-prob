@@ -25,15 +25,15 @@ repos:
         pass_filenames: false
 
       - id: ruff-check
-        name: ruff check
-        entry: uv run --directory python-playground ruff check
+        name: ruff check --fix
+        entry: uv run --directory python-playground ruff check --fix
         language: system
         files: ^python-playground/.*\.py$
         pass_filenames: false
 
       - id: ruff-format
         name: ruff format
-        entry: uv run --directory python-playground ruff format --check
+        entry: uv run --directory python-playground ruff format
         language: system
         files: ^python-playground/.*\.py$
         pass_filenames: false
