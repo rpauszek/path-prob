@@ -11,6 +11,9 @@ fn main() {
         1.0, 3.0, // state 1 transitions
     ];
     println!("{:?}", raw);
-    let _A = TransitionMatrix::new(2, &raw);
-    println!("{:?}", _A);
+    let A = TransitionMatrix::new(2, &raw);
+    println!("{:?}", A);
+
+    let row = A.row(1);
+    println!("{:?}", row);
 }
