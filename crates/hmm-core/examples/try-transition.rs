@@ -22,4 +22,23 @@ fn main() {
 
     let row = A.row(1);
     println!("{:?}", row);
+
+    let A = match TransitionMatrix::with_sticky_prior(3, 5.2) {
+        Ok(m) => m,
+        Err(err) => {
+            eprint!("failed to build TransitionMatrix: {:?}", err);
+            return;
+        }
+    };
+    println!("{:?}", A);
+
+    // error on wrong shape input
+    let raw = [4.0, 1.0, 1.0];
+    let _A = match TransitionMatrix::new(2, &raw) {
+        Ok(m) => m,
+        Err(err) => {
+            eprint!("failed to build TransitionMatrix: {:?}", err);
+            return;
+        }
+    };
 }

@@ -47,6 +47,17 @@ impl TransitionMatrix {
         Ok(Self { K, data: norm_data })
     }
 
+    pub fn with_sticky_prior(K: usize, diag_scale: f64) -> Result<Self, TransitionError> {
+        let mut raw = Vec::with_capacity(K.saturating_mul(K));
+        for row in 0..K {
+            for col in 0..K {
+                let weight = if row == col { diag_scale } else { 1.0 };
+                raw.push(weight);
+            }
+        }
+        Self::new(K, &raw)
+    }
+
     pub fn row(&self, row: usize) -> Option<&[f64]> {
         if row >= self.K {
             return None;
