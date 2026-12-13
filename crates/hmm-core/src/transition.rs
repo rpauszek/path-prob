@@ -1,3 +1,11 @@
+#[derive(Debug, PartialEq)]
+pub enum TransitionError {
+    ZeroStates,
+    InvalidLength { expected: usize, got: usize },
+    NegativeOrNonFinite,
+    ZeroRowSum { row: usize },
+}
+
 #[derive(Debug)]
 #[allow(non_snake_case)]
 #[allow(dead_code)]
@@ -8,16 +16,35 @@ pub struct TransitionMatrix {
 
 #[allow(non_snake_case)]
 impl TransitionMatrix {
-    pub fn new(K: usize, raw: &[f64]) -> Self {
+    pub fn new(K: usize, raw: &[f64]) -> Result<Self, TransitionError> {
+        if K == 0 {
+            return Err(TransitionError::ZeroStates);
+        }
+
+        let expected = K.checked_mul(K).ok_or(TransitionError::InvalidLength {
+            expected: (usize::MAX),
+            got: (raw.len()),
+        })?;
+        if raw.len() != expected {
+            return Err(TransitionError::InvalidLength {
+                expected,
+                got: raw.len(),
+            });
+        }
+
+        if raw.iter().any(|&x| !x.is_finite() || x < 0.0) {
+            return Err(TransitionError::NegativeOrNonFinite);
+        }
+
         let mut norm_data = Vec::with_capacity(raw.len());
 
-        for k in 0..K {
-            let start = k * K;
+        for r in 0..K {
+            let start = r * K;
             let row = &raw[start..start + K];
             norm_data.extend(normalize_row(row));
         }
 
-        Self { K, data: norm_data }
+        Ok(Self { K, data: norm_data })
     }
 
     pub fn row(&self, row: usize) -> Option<&[f64]> {
