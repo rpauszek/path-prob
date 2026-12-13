@@ -32,6 +32,9 @@ fn main() {
     };
     println!("{:?}", A);
 
+    let val = A.get(0, 1);
+    println!("{:?}", val);
+
     // error on wrong shape input
     let raw = [4.0, 1.0, 1.0];
     let _A = match TransitionMatrix::new(2, &raw) {

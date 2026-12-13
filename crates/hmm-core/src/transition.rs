@@ -65,6 +65,11 @@ impl TransitionMatrix {
         let start = row * self.K;
         Some(&self.data[start..start + self.K])
     }
+
+    pub fn get(&self, row: usize, col: usize) -> Option<&f64> {
+        let row_data = self.row(row)?;
+        row_data.get(col)
+    }
 }
 
 fn normalize_row(data: &[f64]) -> Vec<f64> {
